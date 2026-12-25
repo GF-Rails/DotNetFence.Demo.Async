@@ -18,5 +18,8 @@ catch (Exception ex)
 finally
 {
     if (!Console.IsInputRedirected)
+    {
+        Console.WriteLine("Press Enter to exit.");
         Console.ReadLine();
+    }
 }
