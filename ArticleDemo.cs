@@ -92,7 +92,7 @@ public class ArticleDemo : ArticleSupport
 
     private void Setup()
     {
-        var logFolder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, @"..\..\..\.."));
+        var logFolder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, @"..\..\.."));
         if (!File.Exists(Path.Combine(logFolder, "Async.sln")))
             throw new DirectoryNotFoundException($"Could not find Async.sln in {logFolder}.");
 
