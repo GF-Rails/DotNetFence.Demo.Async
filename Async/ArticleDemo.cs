@@ -1,19 +1,19 @@
-// DataFenceComponents
+// DotNetFenceComponents
 
 using System;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using DataFence.RagGuard;
-using DataFence.Guardrails;
-using DataFence.AgentShield;
-using DataFence.OutputGuard;
+using DotNetFence.RagGuard;
+using DotNetFence.Guardrails;
+using DotNetFence.AgentShield;
+using DotNetFence.OutputGuard;
 
 public class ArticleDemo : ArticleSupport
 {
-    private DataFence.RagGuard.RagGuard ragGuard = null!;
-    private DataFenceGuardrails guardrails = null!;
-    private DataFence.AgentShield.AgentShield agentShield = null!;
-    private DataFence.OutputGuard.OutputGuard outputGuard = null!;
+    private DotNetFence.RagGuard.RagGuard ragGuard = null!;
+    private DotNetFenceGuardrails guardrails = null!;
+    private DotNetFence.AgentShield.AgentShield agentShield = null!;
+    private DotNetFence.OutputGuard.OutputGuard outputGuard = null!;
     private Microsoft.Data.SqlClient.SqlConnection connection = null!;
 
     // Your application passes the signed-in user to Run.
@@ -38,7 +38,7 @@ public class ArticleDemo : ArticleSupport
             // Guardrails checks the prompt before it goes to the AI.
             // You can also hook a Classifier to Guardrails to block prompts that are not relevant to your application.
             var promptCheck = await guardrails.ValidateAsync(
-                new DataFenceInput { Prompt = prompt, User = user });
+                new DotNetFenceInput { Prompt = prompt, User = user });
             if (!promptCheck.Approved) { Console.WriteLine("Assistant: I can't process that request."); continue; }
 
             // Your method finds document chunks; RagGuard checks them.
@@ -53,7 +53,7 @@ public class ArticleDemo : ArticleSupport
             if (!aiResponse.HasSql)
             { Console.WriteLine("Assistant: I couldn't retrieve the information."); continue; }
 
-            var input = new DataFenceInput
+            var input = new DotNetFenceInput
             {
                 Sql = aiResponse.Sql,
                 RequiredColumnValue = yourGetCustomerId(user),
@@ -96,28 +96,28 @@ public class ArticleDemo : ArticleSupport
         if (!File.Exists(Path.Combine(logFolder, "Async.sln")))
             throw new DirectoryNotFoundException($"Could not find Async.sln in {logFolder}.");
 
-        var ragLog   = new DataFence.RagGuard.AuditLog(Path.Combine(logFolder, "rag.log"), tamperEvident: true);
-        var guardLog = new DataFence.Guardrails.AuditLog(Path.Combine(logFolder, "guard.log"), tamperEvident: true);
-        var agentLog = new DataFence.AgentShield.AuditLog(Path.Combine(logFolder, "agent.log"), tamperEvident: true);
-        var outputLog = new DataFence.OutputGuard.AuditLog(Path.Combine(logFolder, "output.log"), tamperEvident: true);
+        var ragLog   = new DotNetFence.RagGuard.AuditLog(Path.Combine(logFolder, "rag.log"), tamperEvident: true);
+        var guardLog = new DotNetFence.Guardrails.AuditLog(Path.Combine(logFolder, "guard.log"), tamperEvident: true);
+        var agentLog = new DotNetFence.AgentShield.AuditLog(Path.Combine(logFolder, "agent.log"), tamperEvident: true);
+        var outputLog = new DotNetFence.OutputGuard.AuditLog(Path.Combine(logFolder, "output.log"), tamperEvident: true);
 
-        ragGuard = new DataFence.RagGuard.RagGuard(new RagGuardOptions(), ragLog);
+        ragGuard = new DotNetFence.RagGuard.RagGuard(new RagGuardOptions(), ragLog);
 
         string connectionString = "Server=localhost;Database=WideWorldImporters;User Id=sa;Password=;TrustServerCertificate=True;";
         connection = new Microsoft.Data.SqlClient.SqlConnection(connectionString);
 
-        var guardOptions = new DataFenceGuardrailsOptions();
+        var guardOptions = new DotNetFenceGuardrailsOptions();
         guardOptions.AuditLogger.AuditLog = guardLog;
         guardOptions.DatabaseGuardrails.Connection = connection;
         guardOptions.SqlGuardrails.RequiredColumn = "CustomerID";
         guardOptions.SqlGuardrails.AllowedTables.Add("Sales.Orders");
         guardOptions.SqlGuardrails.AllowedTables.Add("Sales.Invoices");
-        guardrails = new DataFenceGuardrails(guardOptions);
+        guardrails = new DotNetFenceGuardrails(guardOptions);
 
         var agentOptions = new AgentShieldOptions();
         agentOptions.AuditLog = agentLog;
         agentOptions.ApproverGroup = "Managers";
-        agentShield = new DataFence.AgentShield.AgentShield(agentOptions);
+        agentShield = new DotNetFence.AgentShield.AgentShield(agentOptions);
         var tool = agentShield.Tool<yourRefundArgs>("IssueRefund", yourIssueRefund);
 
         // Your application's rule checks that the refund matches the invoice.
@@ -127,10 +127,10 @@ public class ArticleDemo : ArticleSupport
         tool.If("Amount > 2000", Rules.NeedsApproval);
 
         var outputOptions = new OutputGuardOptions { AuditLog = outputLog };
-        outputGuard = new DataFence.OutputGuard.OutputGuard(outputOptions);
+        outputGuard = new DotNetFence.OutputGuard.OutputGuard(outputOptions);
     }
 
-    // Your code, not a DataFence method: check ownership and the invoice amount.
+    // Your code, not a DotNetFence method: check ownership and the invoice amount.
     public async Task<RuleOutcome> yourCheckRefund(Caller caller, yourRefundArgs refund)
     {
         if (await yourRefundMatchesInvoice(connection, caller, refund))

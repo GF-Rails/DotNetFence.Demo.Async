@@ -1,10 +1,10 @@
-// DataFenceComponents
+// DotNetFenceComponents
 
-using DataFence.AgentShield;
+using DotNetFence.AgentShield;
 
 try
 {
-    var user = DataFenceUser.Create("912");
+    var user = DotNetFenceUser.Create("912");
     await new ArticleDemo().Run(user);
 
     return 0;

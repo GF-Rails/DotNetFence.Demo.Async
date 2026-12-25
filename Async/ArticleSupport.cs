@@ -1,11 +1,11 @@
-// DataFenceComponents
+// DotNetFenceComponents
 
 using System.Data;
 using System.Globalization;
 using System.Security.Claims;
 using System.Text.Json;
-using DataFence.AgentShield;
-using DataFence.RagGuard;
+using DotNetFence.AgentShield;
+using DotNetFence.RagGuard;
 using Microsoft.Data.SqlClient;
 
 // Stand-ins for application services. No AI service or payment system is called.
