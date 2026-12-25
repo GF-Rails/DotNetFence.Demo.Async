@@ -1,14 +1,24 @@
-# Async article example
+# Async example
 
 ## Setup and run
 
 1. Ensure nuget.org is enabled as a NuGet package source. The project restores DotNetFence packages at version 1.2.0 and does not require local DotNetFence DLLs.
-2. Download Microsoft's [WideWorldImporters sample database](https://go.microsoft.com/fwlink/?LinkId=2384724) and restore the backup appropriate for your SQL Server edition. Update the connection string in `ArticleDemo.cs`.
+2. Download Microsoft's [WideWorldImporters sample database](https://go.microsoft.com/fwlink/?LinkId=2384724) and restore the backup appropriate for your SQL Server edition. Update the connection string in `AsyncDemo.cs`.
 3. Open `Async.sln` in Visual Studio with the .NET desktop development workload installed, then build and run. The project targets .NET 8 and restores its dependencies from the configured NuGet sources.
 
 The audit logs will be in the root folder.
 
 Press Enter to close the console when the demo finishes.
+
+## Project layout
+
+The solution and source files are kept at the repository root:
+
+- `Async.sln`
+- `Async.csproj`
+- `AsyncDemo.cs`
+- `AsyncSupport.cs`
+- `Program.cs`
 
 ## DotNetFence components
 
